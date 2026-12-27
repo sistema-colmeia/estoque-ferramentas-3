@@ -1,0 +1,15 @@
+{#- Per-section sidebar: `sidebar_section`, `sidebar_sections`, and `section_toctree()`
+    are set by docs/_ext/section_sidebar.py. Top-level section links live in `.psd-topbar`. -#}
+{%- set section_tree = section_toctree() if sidebar_sections else "" %}
+{%- if section_tree %}
+<nav class="psd-sidebar-toc" aria-label="{{ _('Section navigation') }}">
+{%- if sidebar_section and not sidebar_sections[sidebar_section][0] %}
+<p class="caption" role="heading"><span class="caption-text">{{ _('On this page') }}</span></p>
+{%- endif %}
+{{ section_tree }}
+</nav>
+{%- else %}
+<h3>{{ _('Navigation') }}</h3>
+{{ toctree(maxdepth=2, includehidden=theme_sidebar_includehidden, collapse=theme_sidebar_collapse) }}
+{%- endif %}
+{# The line break before this comment is part of the rendered sidebar. #}
